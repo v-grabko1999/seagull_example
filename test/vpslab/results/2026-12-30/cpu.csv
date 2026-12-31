@@ -1,0 +1,5 @@
+Compression,DictionaryHash,Clients,Operations,Warmup,Window,Inflight,Route,Nodes,Transport,NodeTransport,Rate,db,replicas,delay_ms,dev_sample,profiling,replay_paused,repeats,min_s,max_s,publications_s,deliveries_s,rpc_p95_ms,all_p95_ms,scheduled_all_p95_ms,all_p99_ms,gateway_cpu_pct,gateway_used_MiB,gateway_tx_MB,gateway_rx_MB,nodes_used
+before,,500,1200,200,128,8,user,0,ws,quic,0,host,0,0,,True,False,1,88.275,88.275,88.275,44137.29,135.619,178.299,178.299,222.96,99.63,1218.2,135.856,43.008,0
+before,,500,1200,200,128,8,user,2,ws,quic,0,host,0,0,,True,False,1,92.523,92.523,92.523,46261.677,132.542,284.41,284.41,333.523,98.84,1400.4,61.966,23.585,2
+zstd,,500,1200,200,128,8,user,0,ws,quic,0,host,0,0,,True,False,1,113.022,113.022,113.022,56511.01,121.87,150.104,150.104,170.512,99.62,288.5,133.561,44.214,0
+zstd,,500,1200,200,128,8,user,2,ws,quic,0,host,0,0,,True,False,1,177.072,177.072,177.072,88536.247,87.426,178.615,178.615,194.98,99.85,289.9,65.199,24.023,2

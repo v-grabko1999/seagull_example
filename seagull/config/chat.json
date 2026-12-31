@@ -1,0 +1,11 @@
+{
+  "database": {
+    "path": "seagull.db"
+  },
+  "compression": {
+    "mode": "zstd"
+  },
+  "node_compression": {
+    "mode": "off"
+  }
+}

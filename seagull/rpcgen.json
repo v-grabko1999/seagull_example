@@ -1,0 +1,8 @@
+{
+  "library":"github.com/v-grabko1999/seagull-rpc",
+  "contracts":"../contracts",
+  "service":"../internal/service",
+  "generated":"../internal/generated",
+  "clientsDir":"../clients/apps",
+  "clientServices":{"Inbox":"server","Direct":"peer"}
+}

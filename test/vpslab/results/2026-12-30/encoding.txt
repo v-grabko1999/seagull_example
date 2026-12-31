@@ -1,0 +1,35 @@
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/internal/messagepack
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkBroadcastEncoding/off/individual         	     224	   2608729 ns/op	       500.0 recipients/op	 7584380 B/op	    9005 allocs/op
+BenchmarkBroadcastEncoding/off/individual         	     229	   2618912 ns/op	       500.0 recipients/op	 7584376 B/op	    9005 allocs/op
+BenchmarkBroadcastEncoding/off/individual         	     236	   2568614 ns/op	       500.0 recipients/op	 7584380 B/op	    9005 allocs/op
+BenchmarkBroadcastEncoding/off/individual         	     236	   2628683 ns/op	       500.0 recipients/op	 7584374 B/op	    9005 allocs/op
+BenchmarkBroadcastEncoding/off/individual         	     234	   2569645 ns/op	       500.0 recipients/op	 7584379 B/op	    9005 allocs/op
+BenchmarkBroadcastEncoding/off/shared             	   16178	     36843 ns/op	       500.0 recipients/op	   27449 B/op	     521 allocs/op
+BenchmarkBroadcastEncoding/off/shared             	   16471	     36813 ns/op	       500.0 recipients/op	   27449 B/op	     521 allocs/op
+BenchmarkBroadcastEncoding/off/shared             	   16441	     36370 ns/op	       500.0 recipients/op	   27449 B/op	     521 allocs/op
+BenchmarkBroadcastEncoding/off/shared             	   16383	     36595 ns/op	       500.0 recipients/op	   27449 B/op	     521 allocs/op
+BenchmarkBroadcastEncoding/off/shared             	   16648	     36150 ns/op	       500.0 recipients/op	   27449 B/op	     521 allocs/op
+BenchmarkBroadcastEncoding/zstd/individual        	      85	   6023479 ns/op	       500.0 recipients/op	 7640346 B/op	    9504 allocs/op
+BenchmarkBroadcastEncoding/zstd/individual        	      99	   6015528 ns/op	       500.0 recipients/op	 7640345 B/op	    9504 allocs/op
+BenchmarkBroadcastEncoding/zstd/individual        	     100	   6008490 ns/op	       500.0 recipients/op	 7640340 B/op	    9504 allocs/op
+BenchmarkBroadcastEncoding/zstd/individual        	      96	   6115553 ns/op	       500.0 recipients/op	 7640340 B/op	    9504 allocs/op
+BenchmarkBroadcastEncoding/zstd/individual        	     100	   6248830 ns/op	       500.0 recipients/op	 7640344 B/op	    9504 allocs/op
+BenchmarkBroadcastEncoding/zstd/shared            	   13899	     43589 ns/op	       500.0 recipients/op	   27530 B/op	     522 allocs/op
+BenchmarkBroadcastEncoding/zstd/shared            	   13593	     43776 ns/op	       500.0 recipients/op	   27529 B/op	     522 allocs/op
+BenchmarkBroadcastEncoding/zstd/shared            	   13718	     43569 ns/op	       500.0 recipients/op	   27529 B/op	     522 allocs/op
+BenchmarkBroadcastEncoding/zstd/shared            	   13932	     42842 ns/op	       500.0 recipients/op	   27529 B/op	     522 allocs/op
+BenchmarkBroadcastEncoding/zstd/shared            	   14235	     42160 ns/op	       500.0 recipients/op	   27529 B/op	     522 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/individual   	      90	   6567544 ns/op	       500.0 recipients/op	 7640033 B/op	    9500 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/individual   	     100	   6157612 ns/op	       500.0 recipients/op	 7640029 B/op	    9500 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/individual   	     100	   6170342 ns/op	       500.0 recipients/op	 7640029 B/op	    9500 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/individual   	     100	   6422689 ns/op	       500.0 recipients/op	 7640029 B/op	    9500 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/individual   	      91	   6551061 ns/op	       500.0 recipients/op	 7640030 B/op	    9500 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/shared       	   10000	     57328 ns/op	       500.0 recipients/op	   27849 B/op	     525 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/shared       	   10000	     53898 ns/op	       500.0 recipients/op	   27848 B/op	     525 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/shared       	   10000	     54681 ns/op	       500.0 recipients/op	   27848 B/op	     525 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/shared       	   10000	     52790 ns/op	       500.0 recipients/op	   27848 B/op	     525 allocs/op
+BenchmarkBroadcastEncoding/zstd-dict/shared       	   10000	     60001 ns/op	       500.0 recipients/op	   27848 B/op	     525 allocs/op
+PASS

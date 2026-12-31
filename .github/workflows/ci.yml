@@ -1,0 +1,102 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rpc_ref:
+        description: 'seagull-rpc branch, tag or commit'
+        required: false
+        type: string
+        default: main
+      sdk_ref:
+        description: 'seagull-rpc-ts branch, tag or commit'
+        required: false
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GOWORK: 'off'
+      GOMAXPROCS: '4'
+      CGO_ENABLED: '1'
+    steps:
+      - name: Check out seagull_example
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: seagull_example
+          persist-credentials: false
+      - name: Check out seagull-rpc
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: v-grabko1999/seagull-rpc
+          ref: ${{ inputs.rpc_ref || 'main' }}
+          path: seagull-rpc
+          persist-credentials: false
+      - name: Check out seagull-rpc-ts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: v-grabko1999/seagull-rpc-ts
+          ref: ${{ inputs.sdk_ref || 'main' }}
+          path: seagull-rpc-ts
+          persist-credentials: false
+      - name: Record source revisions
+        run: |
+          for repo in seagull_example seagull-rpc seagull-rpc-ts; do
+            printf '%s ' "$repo"
+            git -C "$repo" rev-parse HEAD
+          done
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache-dependency-path: |
+            seagull_example/go.sum
+            seagull-rpc/go.sum
+            seagull-rpc-ts/go.sum
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.21.0'
+          cache: npm
+          cache-dependency-path: |
+            seagull-rpc-ts/package-lock.json
+            seagull_example/clients/package-lock.json
+      - name: Check browser and JavaScript toolchain
+        run: |
+          node --version
+          npm --version
+          google-chrome --version
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev libx11-dev
+          go version
+      - name: Build sibling SDK
+        working-directory: seagull-rpc-ts
+        run: make sdk
+      - name: Initialize a disposable server identity
+        working-directory: seagull_example
+        run: go tool seagull key init
+      - name: Build and run tests
+        working-directory: seagull_example
+        run: make verify
+      - name: Check tracked and generated files
+        working-directory: seagull_example
+        run: |
+          unformatted=$(git ls-files -z -- '*.go' | xargs -0 -r gofmt -l)
+          if [ -n "$unformatted" ]; then
+            printf 'Run gofmt on the following files\n%s\n' "$unformatted"
+            exit 1
+          fi
+          git diff --exit-code --stat
+          git status --short --untracked-files=all
+          test -z "$(git ls-files --others --exclude-standard)"

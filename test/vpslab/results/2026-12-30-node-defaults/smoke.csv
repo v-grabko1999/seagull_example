@@ -1,0 +1,10 @@
+Compression,DictionaryHash,Clients,Operations,Warmup,Window,Inflight,Route,Nodes,Transport,NodeTransport,Rate,db,replicas,delay_ms,dev_sample,profiling,replay_paused,NodeCompression,NodeDictionaryHash,repeats,min_s,max_s,publications_s,deliveries_s,rpc_p95_ms,all_p95_ms,scheduled_all_p95_ms,all_p99_ms,gateway_cpu_pct,gateway_used_MiB,gateway_tx_MB,gateway_rx_MB,nodes_used
+zstd-dict,20016009e7d7341084d6c3f0a815fcea3725768d3be0818c5a2d826d4007a240,8,48,8,128,4,user,1,ws,webrtc,0,host,0,0,,False,False,off,,1,1237.651,1237.651,1237.651,9901.206,4.525,4.881,4.881,6.29,83.33,229.0,0.185,0.129,1
+zstd-dict,20016009e7d7341084d6c3f0a815fcea3725768d3be0818c5a2d826d4007a240,8,48,8,128,4,user,1,webrtc,webrtc,0,host,0,0,,False,False,off,,1,1101.222,1101.222,1101.222,8809.774,4.678,5.35,5.35,6.407,83.33,229.0,0.188,0.13,1
+zstd-dict,20016009e7d7341084d6c3f0a815fcea3725768d3be0818c5a2d826d4007a240,8,48,8,128,4,user,1,quic,webrtc,0,host,0,0,,False,False,off,,1,1204.408,1204.408,1204.408,9635.264,4.303,5.122,5.122,5.339,75.0,229.0,0.174,0.116,1
+zstd,,8,48,8,128,4,user,1,ws,quic,0,host,0,0,,False,False,off,,1,335.553,335.553,335.553,2684.425,23.854,24.491,24.491,34.579,26.67,234.6,0.189,0.135,1
+zstd,,8,48,8,128,4,user,1,webrtc,quic,0,host,0,0,,False,False,off,,1,1118.333,1118.333,1118.333,8946.663,6.627,8.222,8.222,9.559,83.33,234.6,0.178,0.12,1
+zstd,,8,48,8,128,4,user,1,quic,quic,0,host,0,0,,False,False,off,,1,1285.743,1285.743,1285.743,10285.947,4.04,4.579,4.579,6.151,83.33,234.6,0.169,0.11,1
+off,,8,48,8,128,4,user,1,ws,ws,0,host,0,0,,False,False,zstd-dict,20016009e7d7341084d6c3f0a815fcea3725768d3be0818c5a2d826d4007a240,1,1247.28,1247.28,1247.28,9978.243,5.374,6.061,6.061,7.785,75.0,236.7,0.181,0.127,1
+off,,8,48,8,128,4,user,1,webrtc,ws,0,host,0,0,,False,False,zstd-dict,20016009e7d7341084d6c3f0a815fcea3725768d3be0818c5a2d826d4007a240,1,1039.632,1039.632,1039.632,8317.058,8.771,10.291,10.291,11.194,80.0,237.1,0.179,0.119,1
+off,,8,48,8,128,4,user,1,quic,ws,0,host,0,0,,False,False,zstd-dict,20016009e7d7341084d6c3f0a815fcea3725768d3be0818c5a2d826d4007a240,1,1393.567,1393.567,1393.567,11148.536,3.591,4.742,4.742,5.842,100.0,236.9,0.163,0.103,1

@@ -1,0 +1,6 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/test/integration
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkChatSendProcesses/clients=500/nodes=8/key=user-8         	     500	   5223052 ns/op	       191.5 RPC/s	  41494962 cpu-ns/op	       500.0 deliveries/op	     95730 deliveries/s	 105475391 delivery-max-ns	  37174266 delivery-p50-ns	  74284787 delivery-p95-ns	  91948190 delivery-p99-ns	         0 errors	     18655 goroutines	 538601464 heap-B	         8.000 inflight-max	         8.000 nodes-used	 105475094 recipient-max-ns	  21790087 recipient-p50-ns	  54884087 recipient-p95-ns	  70756939 recipient-p99-ns	       499.0 recipients/op	         1.000 remote/op	         4.000 rpc-hops/op	  78938058 rpc-max-ns	  14458300 rpc-p50-ns	  41245413 rpc-p95-ns	  61045610 rpc-p99-ns	 3104865 B/op	   32226 allocs/op
+PASS

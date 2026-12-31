@@ -1,0 +1,62 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "preserve",
+    "esModuleInterop": true,
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@seagull/rpc/seagull": [
+        "../../../../seagull-rpc-ts/src/channel/seagull/index.ts"
+      ],
+      "@seagull/rpc": [
+        "../../../../seagull-rpc-ts/src/index.ts"
+      ],
+      "@bokuweb/zstd-wasm": [
+        "../../node_modules/@bokuweb/zstd-wasm"
+      ],
+      "@msgpack/msgpack": [
+        "../../node_modules/@msgpack/msgpack"
+      ],
+      "@noble/post-quantum/*": [
+        "../../node_modules/@noble/post-quantum/*"
+      ],
+      "@noble/hashes/*": [
+        "../../node_modules/@noble/hashes/*"
+      ],
+      "p-memoize": [
+        "../../node_modules/p-memoize/dist/index.d.ts"
+      ]
+    },
+    "resolveJsonModule": true
+  },
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [
+        ".vue"
+      ]
+    }
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "vite.config.ts",
+    "../../shared/src/**/*.ts",
+    "../../shared/src/**/*.vue"
+  ]
+}

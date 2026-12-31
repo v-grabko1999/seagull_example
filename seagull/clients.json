@@ -1,0 +1,52 @@
+{
+  "clients": {
+    "pwa": "typescript",
+    "testkit": "go",
+    "transcript": "javascript",
+    "wails": "go"
+  },
+  "methods": {
+    "Accounts.Login": [
+      "pwa",
+      "wails",
+      "transcript",
+      "testkit"
+    ],
+    "Chat.Export": [
+      "pwa",
+      "transcript",
+      "testkit"
+    ]
+  },
+  "services": {
+    "Accounts": [
+      "pwa",
+      "wails",
+      "testkit"
+    ],
+    "Bookmarks": [
+      "wails",
+      "testkit"
+    ],
+    "Chat": [
+      "pwa",
+      "wails",
+      "testkit"
+    ],
+    "Direct": [
+      "pwa",
+      "wails",
+      "testkit"
+    ],
+    "Inbox": [
+      "pwa",
+      "wails",
+      "testkit"
+    ],
+    "Video": [
+      "pwa",
+      "wails",
+      "testkit"
+    ]
+  }
+}

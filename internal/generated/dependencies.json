@@ -1,0 +1,61 @@
+{
+  "services": [
+    {
+      "name": "Accounts",
+      "factory": "Factory.Accounts",
+      "admission": [
+        "Accounts.Logout"
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "factory": "Factory.Bookmarks",
+      "admission": [
+        "Bookmarks.List",
+        "Bookmarks.Remove",
+        "Bookmarks.Save"
+      ]
+    },
+    {
+      "name": "Chat",
+      "factory": "Factory.Chat",
+      "admission": [
+        "Chat.Export",
+        "Chat.Send",
+        "Chat.History",
+        "Chat.Peers"
+      ]
+    },
+    {
+      "name": "Video",
+      "factory": "Factory.Video",
+      "admission": [
+        "Video.Play"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "chat",
+      "services": [
+        "Chat"
+      ],
+      "serverOnly": []
+    },
+    {
+      "name": "chat-video",
+      "services": [
+        "Chat",
+        "Video"
+      ],
+      "serverOnly": []
+    },
+    {
+      "name": "video",
+      "services": [
+        "Video"
+      ],
+      "serverOnly": []
+    }
+  ]
+}

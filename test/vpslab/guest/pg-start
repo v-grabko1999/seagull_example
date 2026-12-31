@@ -1,0 +1,52 @@
+#!/bin/sh
+# The same script runs on the host and guests. Its data lasts for the duration of the test.
+set -eu
+data=${PGBASE:-/data}
+sock=${PGSOCKET:-/tmp}
+schema=${PGSCHEMA:-/schema.sql}
+secret=${PGSECRET:-/db-token}
+replica=${PGREPLICA:-/replica-token}
+ip=${1:-192.0.2.2}
+export LC_ALL=C PATH="${PGBIN:-/pg/bin}:/bin" PGDATA="$data/database"
+start_pg() {
+  pg_ctl -w -l "$data/server.log" -o "-h $ip -k $sock" start || { cat "$data/server.log"; exit 4; }
+}
+if [ "$ip" != 192.0.2.2 ]; then
+  export PGPASSFILE="$data/replica.pass"
+  (umask 077; printf '192.0.2.2:5432:replication:replicator:%s\n' "$(cat "$replica")" > "$PGPASSFILE")
+  if [ ! -f "$PGDATA/PG_VERSION" ]; then
+    pg_basebackup -w -D "$PGDATA" -h 192.0.2.2 -U replicator -R -X stream -c fast
+  fi
+  start_pg
+  exit 0
+fi
+if [ ! -f "$PGDATA/PG_VERSION" ]; then
+  initdb -E UTF8 --no-locale --auth-host=scram-sha-256 --auth-local=peer -D "$PGDATA" >"$data/init.log" || { cat "$data/init.log"; exit 2; }
+  cat >> "$PGDATA/postgresql.conf" <<SETTINGS
+unix_socket_directories = '$sock'
+shared_buffers = '256MB'
+max_connections = 100
+fsync = on
+synchronous_commit = on
+full_page_writes = on
+jit = off
+wal_level = replica
+wal_keep_size = '128MB'
+hot_standby = on
+shared_preload_libraries = 'pg_stat_statements'
+SETTINGS
+  cat >>"$PGDATA/pg_hba.conf" <<AUTH
+host lab lab 192.0.2.0/24 scram-sha-256
+host replication replicator 192.0.2.0/24 scram-sha-256
+AUTH
+  pg_ctl -w -l "$data/server.log" -o "-h ''" start || { cat "$data/server.log"; exit 3; }
+  # Keep randomly generated hexadecimal passwords out of argv.
+  psql -qX -h "$sock" -d postgres -v ON_ERROR_STOP=1 <<SQL
+CREATE ROLE lab LOGIN PASSWORD '$(cat "$secret")';
+CREATE ROLE replicator REPLICATION LOGIN PASSWORD '$(cat "$replica")';
+CREATE DATABASE lab OWNER lab;
+SQL
+  psql -qX -h "$sock" -d lab -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION pg_stat_statements' -c 'SET ROLE lab' -f "$schema"
+  pg_ctl -m fast -w stop
+fi
+start_pg

@@ -1,0 +1,6 @@
+{
+  "name": "seagull-clients",
+  "private": true,
+  "workspaces": ["apps/*", "apps/*/frontend", "shared"],
+  "scripts": { "build": "npm run build --workspaces --if-present" }
+}
