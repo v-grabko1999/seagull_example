@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
-	"github.com/v-grabko1999/seagull_example/internal/modules/room"
-	"github.com/v-grabko1999/seagull_example/internal/service"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull_example/internal/modules/room"
+	"github.com/seagull-rpc/seagull_example/internal/service"
 )
 
 // A short-lived provider for a single measurement window. Collect only

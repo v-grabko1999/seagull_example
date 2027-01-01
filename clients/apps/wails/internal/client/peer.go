@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/contracts"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/contracts"
 )
 
 const (

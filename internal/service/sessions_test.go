@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	rpcframework "github.com/v-grabko1999/seagull-rpc"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	"github.com/v-grabko1999/seagull_example/internal/modules/users"
+	rpcframework "github.com/seagull-rpc/seagull-rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/internal/modules/users"
 )
 
 func currentGrant(ctx context.Context) (*sessionAccess, rpc.Request, *binding) {

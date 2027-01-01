@@ -6,7 +6,7 @@ import (
 	"example.org/resources/internal/modules/count"
 	"example.org/resources/internal/storages/db_sql"
 	"example.org/resources/internal/storages/memory"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type Both struct{}

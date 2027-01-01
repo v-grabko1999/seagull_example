@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull_example/internal/modules/bookmarks"
-	"github.com/v-grabko1999/seagull_example/internal/modules/room"
-	"github.com/v-grabko1999/seagull_example/internal/modules/users"
+	"github.com/seagull-rpc/seagull_example/internal/modules/bookmarks"
+	"github.com/seagull-rpc/seagull_example/internal/modules/room"
+	"github.com/seagull-rpc/seagull_example/internal/modules/users"
 )
 
 func check(t *testing.T, err error) {

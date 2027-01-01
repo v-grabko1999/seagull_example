@@ -1,6 +1,6 @@
 package contracts
 
-import "github.com/v-grabko1999/seagull-rpc/rpc"
+import "github.com/seagull-rpc/seagull-rpc/rpc"
 
 // BookmarksSaveRequest saves a room message by its history ID. The server
 // supplies the author and body from the stored message.

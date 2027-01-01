@@ -4,10 +4,10 @@
 package server
 
 import (
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
-	virtual "github.com/v-grabko1999/seagull-rpc/virtual"
-	contracts "github.com/v-grabko1999/seagull_example/contracts"
-	steps "github.com/v-grabko1999/seagull_example/internal/generated/steps"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
+	virtual "github.com/seagull-rpc/seagull-rpc/virtual"
+	contracts "github.com/seagull-rpc/seagull_example/contracts"
+	steps "github.com/seagull-rpc/seagull_example/internal/generated/steps"
 )
 
 // AttachVirtual registers the client steps needed by clients that cannot run Go.

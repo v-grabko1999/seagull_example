@@ -4,10 +4,10 @@ import (
 	"errors"
 	"io"
 
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	"github.com/v-grabko1999/seagull_example/internal/modules/video"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/internal/modules/video"
 )
 
 func VideoPlacement() (cluster.Access, cluster.Router) {

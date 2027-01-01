@@ -5,9 +5,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
-	"github.com/v-grabko1999/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull_example/contracts"
 )
 
 // The append-only room also acts as a transactional outbox. The normal

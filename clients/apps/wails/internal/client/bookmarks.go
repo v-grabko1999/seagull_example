@@ -1,6 +1,6 @@
 package client
 
-import "github.com/v-grabko1999/seagull_example/contracts"
+import "github.com/seagull-rpc/seagull_example/contracts"
 
 // SaveMessage bookmarks a room message by its history ID.
 func (c *Client) SaveMessage(id int) error {

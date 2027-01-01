@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	nodeseagull "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	api "github.com/v-grabko1999/seagull_example/internal/generated/server"
-	"github.com/v-grabko1999/seagull_example/internal/service"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	nodeseagull "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	api "github.com/seagull-rpc/seagull_example/internal/generated/server"
+	"github.com/seagull-rpc/seagull_example/internal/service"
 )
 
 // Root ACLs and the allowed instance IDs are independent. Neither the

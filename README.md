@@ -7,9 +7,9 @@ Run the chat as a Go monolith or move chat and video services to workers. Both d
 The chat builds against the Go framework and TypeScript SDK in sibling directories. Start in an empty directory and clone `main` from all three projects.
 
 ```sh
-git clone --branch main https://github.com/v-grabko1999/seagull-rpc.git
-git clone --branch main https://github.com/v-grabko1999/seagull-rpc-ts.git
-git clone --branch main https://github.com/v-grabko1999/seagull_example.git
+git clone --branch main https://github.com/seagull-rpc/seagull-rpc.git
+git clone --branch main https://github.com/seagull-rpc/seagull-rpc-ts.git
+git clone --branch main https://github.com/seagull-rpc/seagull_example.git
 cd seagull_example
 ```
 
@@ -78,7 +78,7 @@ For planned rotation, stop the server and run `go tool seagull key rotate` at th
 
 For an independent copy or emergency recovery without the active private key, use `go tool seagull key reset` to start a new trust history. Rebuild the server, PWA, and Wails, then supply the new public key to the exporter. Clients with the previous trust history will reject the new identity until they receive it through a trusted channel. Use a separate test pair to try the example.
 
-`GET /identity` is available only in synthetic tests when the lab server starts without a supplied signer. The normal `cmd/server` loads a signer and leaves the route disabled. [Seagull protocol and key management](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/protocol.md)
+`GET /identity` is available only in synthetic tests when the lab server starts without a supplied signer. The normal `cmd/server` loads a signer and leaves the route disabled. [Seagull protocol and key management](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/protocol.md)
 
 ## Message compression
 
@@ -97,7 +97,7 @@ The gateway shares these settings with clients and nodes when they connect. Brow
 Each service root has a corresponding method on `*service.Factory`. The server passes `service.WithDatabase("", path)` to set the path in the factory created by `service.NewFactory("")`. The generated node entry point calls `service.NewFactory(profile)` with the node profile name. Only the server, which uses an empty name, can run migrations. Each process opens its own connection pool once. `open` creates `users.New(db)` and `messages` lazily creates `room.New(f.db)`. [Chat factory](internal/service/factory.go)
 
 ```go
-// Import seagull from "github.com/v-grabko1999/seagull-rpc".
+// Import seagull from "github.com/seagull-rpc/seagull-rpc".
 func (f *Factory) Chat(ctx context.Context, telemetry seagull.Telemetry, logger seagull.Logger) (*Chat, error) {
     if err := f.open(ctx); err != nil {
         return nil, err
@@ -112,11 +112,11 @@ The generator supplies the `seagull.Telemetry` and `seagull.Logger` arguments to
 
 The `room`, `users`, and `bookmarks` modules define the interfaces they need. `db_sql` implements those interfaces. `video` works without a store of its own. `identity` issues and consumes single-use codes. The session service associates permissions with the RPC session, and the HTTP handler manages cookies, the Origin, and headers. `Factory.Close` stops permission maintenance and closes the pool. [Room](internal/modules/room) · [Users](internal/modules/users) · [Bookmarks](internal/modules/bookmarks) · [SQL storage](internal/storages/db_sql) · [Video](internal/modules/video) · [Identity](internal/modules/identity) · [Session service](internal/service/sessions.go) · [HTTP handler](internal/server/device.go)
 
-The configuration loader embeds `seagull/config/` into the build. By default, the server and nodes read `database.path` from `chat.json`. Each process can override it with `-db`. To use INI, replace that file with `chat.ini`, put `path` under `[database]`, and update the filename passed to `seagull.Load[settings]`. Rebuild after editing embedded settings. Use an absolute path if the processes use different working directories. Keep private keys and credentials outside the embedded directory. [Loader](seagull/config.go) · [Chat configuration](seagull/config/chat.json) · [Configuration reference](https://github.com/v-grabko1999/seagull-rpc/blob/main/config/README.md)
+The configuration loader embeds `seagull/config/` into the build. By default, the server and nodes read `database.path` from `chat.json`. Each process can override it with `-db`. To use INI, replace that file with `chat.ini`, put `path` under `[database]`, and update the filename passed to `seagull.Load[settings]`. Rebuild after editing embedded settings. Use an absolute path if the processes use different working directories. Keep private keys and credentials outside the embedded directory. [Loader](seagull/config.go) · [Chat configuration](seagull/config/chat.json) · [Configuration reference](https://github.com/seagull-rpc/seagull-rpc/blob/main/config/README.md)
 
 ## Monolith and nodes
 
-[Architecture](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/architecture.md) · [Configuration and migration](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/distribution.md) · [Test results](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/refactoring.md) · [Benchmarks](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/benchmarks-architecture/README.md)
+[Architecture](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/architecture.md) · [Configuration and migration](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/distribution.md) · [Test results](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/refactoring.md) · [Benchmarks](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/benchmarks-architecture/README.md)
 
 In the service package, `Chat` and `Video` embed a shared `AV` marker and one distinct marker each. Three declarations in `nodes.go` produce three node binaries. The example below shows the fields that determine which services each binary contains. [Chat service](internal/service/services.go) · [Video service](internal/service/video.go) · [Node declarations](internal/service/nodes.go)
 
@@ -154,7 +154,7 @@ Start either server with `./bin/seagull-server`. The monolith uses a regular reg
 | `video` | `bin/seagull-node-video` | Video | Auth, Users, Player, Storage |
 | `chat-video` | `bin/seagull-node-chat-video` | Chat, Video | Shared Users and SQLite pool, two local Auth instances, Room, and Player |
 
-The server owns Accounts and Bookmarks. `Auth.Check` stays a private Go call inside the selected worker process. `serverOnly` has no reverse RPCs for the default profiles. A separate map-backed Room example shows how to embed `rpc.ServerOnly` and substitute `RemoteRoom`. [Dependency report](internal/generated/dependencies.json) · [Map-backed Room example](https://github.com/v-grabko1999/seagull-rpc/blob/main/rpcgen/integration/testdata/app/service/factory.go)
+The server owns Accounts and Bookmarks. `Auth.Check` stays a private Go call inside the selected worker process. `serverOnly` has no reverse RPCs for the default profiles. A separate map-backed Room example shows how to embed `rpc.ServerOnly` and substitute `RemoteRoom`. [Dependency report](internal/generated/dependencies.json) · [Map-backed Room example](https://github.com/seagull-rpc/seagull-rpc/blob/main/rpcgen/integration/testdata/app/service/factory.go)
 
 ### One SQLite file
 
@@ -247,7 +247,7 @@ Each transport runs one client, one node, and one operation. This checks basic o
 
 The library defaults to 64 event slots per session. The chat uses `rpc.NewSessions(512)` to handle bursts. The server sends a single event immediately and groups queued events in batches of up to eight. Client handlers run sequentially. Queue overflow, an error, or failure to acknowledge the full batch within four seconds ends the session. Update the server, nodes, PWA, and Wails together for this chat version. Signing back in reloads the available history.
 
-For the same scenario in one process, run `BenchmarkChatSendParallel`. Each publication goes through the chosen transport and SQLite, and every connected client checks the event. [Benchmark scenario and delivery time](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/benchmarks-architecture/README.md) · [Test results](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/refactoring.md)
+For the same scenario in one process, run `BenchmarkChatSendParallel`. Each publication goes through the chosen transport and SQLite, and every connected client checks the event. [Benchmark scenario and delivery time](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/benchmarks-architecture/README.md) · [Test results](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/refactoring.md)
 
 To compare response times under the same load, set `SEAGULL_BENCH_RATE=60` for 60 scheduled publications per second across all senders. `SEAGULL_BENCH_INFLIGHT` continues to limit concurrent publications. `lag-p95-ns` measures how late calls start, and `scheduled-p95-ns` measures from the scheduled start to the author's response. With a zero or unset rate, an available worker starts the next publication immediately.
 
@@ -260,11 +260,11 @@ SEAGULL_BROWSER_ROUNDS=10 GOMAXPROCS=8 go test -v -count=1 -timeout=20m \
   -run '^TestBrowserChatDelivery$' ./test/integration
 ```
 
-The harness starts a separate Chat node over QUIC. The Chrome script calls the generated TypeScript API from eight sessions on one page. It measures RPC and event delivery to all recipients without Vue rendering. WebRTC requires a browser network interface that ICE can use. [Browser delivery test](test/integration/browser_delivery_test.go) · [Chrome script](test/bench-browser.mjs) · [Isolation and measurement conditions](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/benchmarks-architecture/README.md)
+The harness starts a separate Chat node over QUIC. The Chrome script calls the generated TypeScript API from eight sessions on one page. It measures RPC and event delivery to all recipients without Vue rendering. WebRTC requires a browser network interface that ICE can use. [Browser delivery test](test/integration/browser_delivery_test.go) · [Chrome script](test/bench-browser.mjs) · [Isolation and measurement conditions](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/benchmarks-architecture/README.md)
 
-On Linux with user network namespaces and `iproute2`, run `bash test/bench-transports.sh "$(mktemp -d)"` for the full transport comparison. The script uses loopback and separate SQLite databases. [Transport benchmark](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/benchmarks-transports.md)
+On Linux with user network namespaces and `iproute2`, run `bash test/bench-transports.sh "$(mktemp -d)"` for the full transport comparison. The script uses loopback and separate SQLite databases. [Transport benchmark](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/benchmarks-transports.md)
 
-The before-and-after results report the contributions of transport optimization and event batching separately. [WebRTC and QUIC optimization results](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/benchmarks-transports/optimized/README.md)
+The before-and-after results report the contributions of transport optimization and event batching separately. [WebRTC and QUIC optimization results](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/benchmarks-transports/optimized/README.md)
 
 ## Testing video streams
 
@@ -278,7 +278,7 @@ To test, open the player in two clients a few seconds apart. Send a message and 
 
 The PWA, Wails, and nodes start over WebSocket. The server initiates a transport change after authentication. The TypeScript PWA advertises WebRTC when `RTCPeerConnection` is available. The native Go Wails client and generated node advertise QUIC via ICE. The console client stays on WebSocket when WebRTC is unavailable. If migration fails, subsequent RPCs can continue over the working WebSocket.
 
-`/rpc` and `/nodes` authenticate independently. A node and all its services use one logical session. During migration, the old transport finishes outstanding calls or drains until their deadline. To diagnose a node, use `-transport ws` or `-transport webrtc`. The node status shows the active transport and switch number. [Node status and transport changes](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/distribution.md#how-the-channel-migrates)
+`/rpc` and `/nodes` authenticate independently. A node and all its services use one logical session. During migration, the old transport finishes outstanding calls or drains until their deadline. To diagnose a node, use `-transport ws` or `-transport webrtc`. The node status shows the active transport and switch number. [Node status and transport changes](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/distribution.md#how-the-channel-migrates)
 
 ## Saved sign-in
 
@@ -330,7 +330,7 @@ The [request contract](contracts/chat.go#L123) embeds three components. The gene
 
 At the gateway, [`Member.BeforeRoute`](contracts/chat.go#L81) checks the room grant before a worker is selected. Then `SendRequest.BeforeRoute` receives a `DeliveryObserver` implemented by the chat service and records the operation ID for tracing. On the selected executor, the server runs the contract checks again. [`Chat.Send`](internal/service/services.go#L58) compares the caller with the name supplied by `Auth.Middleware` before writing.
 
-To follow this in a local checkout, run `go tool seagull generate` and open `PrepareChatSend` in `internal/generated/steps/prepare_gen.go`, then look for `"Chat.Send"` in `internal/generated/server/services_gen.go`. The [framework middleware guide](https://github.com/v-grabko1999/seagull-rpc/blob/main/README.md#middleware) shows how to add a check to another service.
+To follow this in a local checkout, run `go tool seagull generate` and open `PrepareChatSend` in `internal/generated/steps/prepare_gen.go`, then look for `"Chat.Send"` in `internal/generated/server/services_gen.go`. The [framework middleware guide](https://github.com/seagull-rpc/seagull-rpc/blob/main/README.md#middleware) shows how to add a check to another service.
 
 ## How a message travels
 

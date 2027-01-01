@@ -13,12 +13,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/appdata"
-	nodeseagull "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull"
-	"github.com/v-grabko1999/seagull-rpc/dev"
-	api "github.com/v-grabko1999/seagull_example/internal/generated/server"
-	"github.com/v-grabko1999/seagull_example/internal/server"
-	"github.com/v-grabko1999/seagull_example/seagull"
+	"github.com/seagull-rpc/seagull-rpc/appdata"
+	nodeseagull "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull"
+	"github.com/seagull-rpc/seagull-rpc/dev"
+	api "github.com/seagull-rpc/seagull_example/internal/generated/server"
+	"github.com/seagull-rpc/seagull_example/internal/server"
+	"github.com/seagull-rpc/seagull_example/seagull"
 )
 
 func issueNode(args []string) error {

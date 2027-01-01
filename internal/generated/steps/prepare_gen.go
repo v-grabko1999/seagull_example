@@ -4,8 +4,8 @@
 package steps
 
 import (
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
-	contracts "github.com/v-grabko1999/seagull_example/contracts"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
+	contracts "github.com/seagull-rpc/seagull_example/contracts"
 )
 
 // PrepareAccountsRegister runs the client steps for Accounts.Register on q.

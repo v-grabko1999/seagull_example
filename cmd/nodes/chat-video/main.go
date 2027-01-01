@@ -2,9 +2,9 @@
 package main
 
 import (
-	managed "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/managed"
-	nodeseagull "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull"
-	api "github.com/v-grabko1999/seagull_example/internal/generated/server"
+	managed "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/managed"
+	nodeseagull "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull"
+	api "github.com/seagull-rpc/seagull_example/internal/generated/server"
 )
 
 func main() {

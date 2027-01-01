@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull_example/contracts"
-	"github.com/v-grabko1999/seagull_example/internal/server"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/internal/server"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 )
 
 // SEAGULL_PREVIOUS_PROJECT builds a matching client/server pair even when
@@ -156,7 +156,7 @@ func seedPreviousProject(t *testing.T, project, dir, path, name, password, body 
 	if err != nil {
 		t.Fatal(err)
 	}
-	producer = bytes.ReplaceAll(producer, []byte(`"github.com/v-grabko1999/seagull_example/`), []byte(`"`+string(bytes.TrimSpace(previous))+"/"))
+	producer = bytes.ReplaceAll(producer, []byte(`"github.com/seagull-rpc/seagull_example/`), []byte(`"`+string(bytes.TrimSpace(previous))+"/"))
 	source = filepath.Join(dir, "producer.go")
 	if err := os.WriteFile(source, producer, 0600); err != nil {
 		t.Fatal(err)

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	sqlgen "github.com/v-grabko1999/seagull_example/internal/storages/db_sql/sqlgen"
+	sqlgen "github.com/seagull-rpc/seagull_example/internal/storages/db_sql/sqlgen"
 )
 
 type Logins struct{ q *sqlgen.Queries }

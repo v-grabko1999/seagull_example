@@ -13,11 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	api "github.com/v-grabko1999/seagull_example/internal/generated/clients/testkit"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	api "github.com/seagull-rpc/seagull_example/internal/generated/clients/testkit"
 )
 
 type Event struct {

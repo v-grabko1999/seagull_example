@@ -1,6 +1,6 @@
 package contracts
 
-import "github.com/v-grabko1999/seagull-rpc/rpc"
+import "github.com/seagull-rpc/seagull-rpc/rpc"
 
 // BookmarksRemoveRequest removes a saved message by bookmark ID.
 type BookmarksRemoveRequest struct {

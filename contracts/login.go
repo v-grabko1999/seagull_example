@@ -1,6 +1,6 @@
 package contracts
 
-import "github.com/v-grabko1999/seagull-rpc/rpc"
+import "github.com/seagull-rpc/seagull-rpc/rpc"
 
 // ResumeRequest signs in using a previously issued device ticket.
 type ResumeRequest struct {

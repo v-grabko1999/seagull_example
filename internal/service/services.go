@@ -5,12 +5,12 @@ import (
 	"context"
 	"errors"
 
-	seagull "github.com/v-grabko1999/seagull-rpc"
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	"github.com/v-grabko1999/seagull_example/internal/modules/room"
-	"github.com/v-grabko1999/seagull_example/internal/modules/users"
+	seagull "github.com/seagull-rpc/seagull-rpc"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/internal/modules/room"
+	"github.com/seagull-rpc/seagull_example/internal/modules/users"
 )
 
 //go:generate go tool seagull generate

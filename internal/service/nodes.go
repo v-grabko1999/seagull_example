@@ -1,6 +1,6 @@
 package service
 
-import "github.com/v-grabko1999/seagull-rpc/rpc"
+import "github.com/seagull-rpc/seagull-rpc/rpc"
 
 // Remove these declarations to generate a standalone server.
 var (

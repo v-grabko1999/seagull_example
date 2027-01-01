@@ -2,7 +2,7 @@
 
 ## Set up a local checkout
 
-Check out [seagull-rpc](https://github.com/v-grabko1999/seagull-rpc) and [seagull-rpc-ts](https://github.com/v-grabko1999/seagull-rpc-ts) beside this repository. The relative Go module replacements expect these directory names. Use `GOWORK=off` to avoid picking up a parent workspace.
+Check out [seagull-rpc](https://github.com/seagull-rpc/seagull-rpc) and [seagull-rpc-ts](https://github.com/seagull-rpc/seagull-rpc-ts) beside this repository. The relative Go module replacements expect these directory names. Use `GOWORK=off` to avoid picking up a parent workspace.
 
 Use the Go toolchain from [CI](.github/workflows/ci.yml), Make, a C compiler and the Wails 3 system libraries (GTK 4 and WebKitGTK 6.0 on Linux). The UI build uses Node.js 24 and npm. Install Chrome to run the browser checks. End users of the browser build only need a supported browser. The [workflow](.github/workflows/ci.yml) lists the exact setup and checks.
 

@@ -4,8 +4,8 @@ import (
 	"crypto/ed25519"
 	_ "embed"
 
-	"github.com/v-grabko1999/seagull-rpc/appdata"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/appdata"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
 )
 
 //go:embed server.pub

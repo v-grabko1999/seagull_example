@@ -5,10 +5,10 @@ package client
 
 import (
 	context "context"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
-	contracts "github.com/v-grabko1999/seagull_example/contracts"
-	steps "github.com/v-grabko1999/seagull_example/internal/generated/steps"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
+	contracts "github.com/seagull-rpc/seagull_example/contracts"
+	steps "github.com/seagull-rpc/seagull_example/internal/generated/steps"
 )
 
 // Client provides typed calls through the current RPC session.

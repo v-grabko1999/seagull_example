@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/appdata"
-	channelimpl "github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	"github.com/v-grabko1999/seagull_example/internal/server"
+	"github.com/seagull-rpc/seagull-rpc/appdata"
+	channelimpl "github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	"github.com/seagull-rpc/seagull_example/internal/server"
 )
 
 // Build the worker once with a temporary identity shared by the gateway

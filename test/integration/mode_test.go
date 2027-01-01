@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	api "github.com/v-grabko1999/seagull_example/internal/generated/server"
-	"github.com/v-grabko1999/seagull_example/internal/server"
+	api "github.com/seagull-rpc/seagull_example/internal/generated/server"
+	"github.com/seagull-rpc/seagull_example/internal/server"
 )
 
 // This test builds with any set of rpc.NewNode declarations, including an application that

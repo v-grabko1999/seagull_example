@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/contracts"
 )
 
 // Compiled into each snapshot with go test -overlay by test/versions.mjs.

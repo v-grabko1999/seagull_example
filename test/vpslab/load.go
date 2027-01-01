@@ -15,9 +15,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	seagullchannel "github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	seagullchannel "github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 )
 
 type plan struct {

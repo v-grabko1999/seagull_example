@@ -1,5 +1,5 @@
 {
-  "library":"github.com/v-grabko1999/seagull-rpc",
+  "library":"github.com/seagull-rpc/seagull-rpc",
   "contracts":"../contracts",
   "service":"../internal/service",
   "generated":"../internal/generated",

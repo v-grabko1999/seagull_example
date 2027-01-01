@@ -6,7 +6,7 @@ import (
 	"embed"
 	"io/fs"
 
-	"github.com/v-grabko1999/seagull-rpc/config"
+	"github.com/seagull-rpc/seagull-rpc/config"
 )
 
 //go:embed config

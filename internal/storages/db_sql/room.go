@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"github.com/v-grabko1999/seagull_example/internal/modules/room"
-	"github.com/v-grabko1999/seagull_example/internal/modules/users"
+	"github.com/seagull-rpc/seagull_example/internal/modules/room"
+	"github.com/seagull-rpc/seagull_example/internal/modules/users"
 	"strings"
 	"time"
 

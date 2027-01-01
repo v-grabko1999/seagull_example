@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/v-grabko1999/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/contracts"
 )
 
 // RoomState contains what a new window needs after signing in.

@@ -18,13 +18,13 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/trace/noop"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	channelimpl "github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	rpcserver "github.com/v-grabko1999/seagull-rpc/server"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	channelimpl "github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	rpcserver "github.com/seagull-rpc/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 )
 
 // Only the benchmark process is sampled. The Linux implementation uses

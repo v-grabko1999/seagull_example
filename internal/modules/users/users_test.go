@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull_example/internal/modules/users"
-	"github.com/v-grabko1999/seagull_example/internal/storages/db_sql"
+	"github.com/seagull-rpc/seagull_example/internal/modules/users"
+	"github.com/seagull-rpc/seagull_example/internal/storages/db_sql"
 )
 
 func TestPersistentUsers(t *testing.T) {

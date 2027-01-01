@@ -5,8 +5,8 @@ package measurement
 import (
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type empty struct{}

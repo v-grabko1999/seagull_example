@@ -13,15 +13,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/dev"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	rpcserver "github.com/v-grabko1999/seagull-rpc/server"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	api "github.com/v-grabko1999/seagull_example/internal/generated/clients/testkit"
-	"github.com/v-grabko1999/seagull_example/internal/server"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/dev"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	rpcserver "github.com/seagull-rpc/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	api "github.com/seagull-rpc/seagull_example/internal/generated/clients/testkit"
+	"github.com/seagull-rpc/seagull_example/internal/server"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 )
 
 func TestCallbackFailureWithoutClientTelemetry(t *testing.T) {

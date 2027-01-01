@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	seagull "github.com/v-grabko1999/seagull-rpc"
-	dbsql "github.com/v-grabko1999/seagull_example/internal/storages/db_sql"
+	seagull "github.com/seagull-rpc/seagull-rpc"
+	dbsql "github.com/seagull-rpc/seagull_example/internal/storages/db_sql"
 )
 
 func TestEmbeddedSettingsAndProcessOwnership(t *testing.T) {

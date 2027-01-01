@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/v-grabko1999/seagull_example/internal/server"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	"github.com/seagull-rpc/seagull_example/internal/server"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 )
 
 // Exercise the cookie boundary using a fresh RPC connection for each code.

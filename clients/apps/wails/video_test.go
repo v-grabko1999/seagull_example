@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/v-grabko1999/seagull_example/internal/server"
+	"github.com/seagull-rpc/seagull_example/internal/server"
 )
 
 func TestVideoPlayback(t *testing.T) {

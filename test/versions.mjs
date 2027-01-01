@@ -40,8 +40,8 @@ function build(workspace, index) {
     let text = readFileSync(source, 'utf8')
     if (legacy && kind === 'client') text = text.replace(/^package integration\b/, 'package client')
     const moduleName = go(app, 'list', '-m', '-f', '{{.Path}}').toString().trim()
-    text = text.replaceAll('"github.com/v-grabko1999/seagull_example/', '"' + moduleName + '/')
-    text = text.replace('"github.com/v-grabko1999/seagull-rpc/client"', JSON.stringify(clients[0]))
+    text = text.replaceAll('"github.com/seagull-rpc/seagull_example/', '"' + moduleName + '/')
+    text = text.replace('"github.com/seagull-rpc/seagull-rpc/client"', JSON.stringify(clients[0]))
     files[path] = join(out, 'cross_' + kind + '_test.go')
     writeFileSync(files[path], text)
   }

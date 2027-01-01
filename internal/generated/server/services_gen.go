@@ -5,9 +5,9 @@ package server
 
 import (
 	context "context"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
-	contracts "github.com/v-grabko1999/seagull_example/contracts"
-	service "github.com/v-grabko1999/seagull_example/internal/service"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
+	contracts "github.com/seagull-rpc/seagull_example/contracts"
+	service "github.com/seagull-rpc/seagull_example/internal/service"
 )
 
 // BindAccounts returns a service that registers s's RPC methods and contract checks.

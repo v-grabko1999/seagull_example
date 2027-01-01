@@ -17,9 +17,9 @@ import (
 	"syscall"
 	"time"
 
-	nodeseagull "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull"
-	api "github.com/v-grabko1999/seagull_example/internal/generated/server"
-	"github.com/v-grabko1999/seagull_example/internal/modules/users"
+	nodeseagull "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull"
+	api "github.com/seagull-rpc/seagull_example/internal/generated/server"
+	"github.com/seagull-rpc/seagull_example/internal/modules/users"
 )
 
 const gatewayURL = "https://192.0.2.3:8787"

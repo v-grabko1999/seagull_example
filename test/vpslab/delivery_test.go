@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/contracts"
 )
 
 func TestDeliveryAudit(t *testing.T) {

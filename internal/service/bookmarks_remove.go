@@ -1,8 +1,8 @@
 package service
 
 import (
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/contracts"
 )
 
 func (s *Bookmarks) Remove(r rpc.Request, q *contracts.BookmarksRemoveRequest, out *contracts.BookmarksRemoveResponse) error {

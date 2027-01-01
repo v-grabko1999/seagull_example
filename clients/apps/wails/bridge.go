@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/wails"
-	"github.com/v-grabko1999/seagull_example/clients/apps/wails/internal/client"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/wails"
+	"github.com/seagull-rpc/seagull_example/clients/apps/wails/internal/client"
 )
 
 // Bridge exposes chat and playback actions to one Wails window. It serializes

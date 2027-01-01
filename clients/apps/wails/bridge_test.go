@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/clients/apps/wails/internal/client"
-	"github.com/v-grabko1999/seagull_example/internal/server"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/clients/apps/wails/internal/client"
+	"github.com/seagull-rpc/seagull_example/internal/server"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 )
 
 func TestWindowActions(t *testing.T) {

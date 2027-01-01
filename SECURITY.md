@@ -9,8 +9,8 @@ The protocol used by Seagull Chat has interoperability, session lifecycle and ac
 - The local admin listener exposes diagnostic information. Keep it on a trusted loopback interface. Review log fields and telemetry attributes before export. Avoid secrets, message contents and personally identifying data in diagnostics.
 - Initialize a new installation with `go tool seagull key init`. Keep the existing pair when upgrading an installation. Use `key rotate` while the old identity is trusted. After `key reset`, rebuild and redeploy the server, browser client, desktop client and every worker. Review separately whether to revoke sessions or replace worker credentials.
 
-See [server identity and rotation](https://github.com/v-grabko1999/seagull-rpc/blob/main/cmd/seagull/README.md#server-key) and [session authorization](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/architecture.md#session-authorization-and-recovery).
+See [server identity and rotation](https://github.com/seagull-rpc/seagull-rpc/blob/main/cmd/seagull/README.md#server-key) and [session authorization](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/architecture.md#session-authorization-and-recovery).
 
 ## Report a problem privately
 
-[Report a vulnerability privately on GitHub](https://github.com/v-grabko1999/seagull_example/security/advisories/new). Include the affected commit, environment, expected behavior and a minimal reproduction using disposable data. Remove real keys, session identifiers, payloads and account details. Avoid posting security-sensitive details in public issues.
+[Report a vulnerability privately on GitHub](https://github.com/seagull-rpc/seagull_example/security/advisories/new). Include the affected commit, environment, expected behavior and a minimal reproduction using disposable data. Remove real keys, session identifiers, payloads and account details. Avoid posting security-sensitive details in public issues.

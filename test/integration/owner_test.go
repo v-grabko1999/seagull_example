@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	"github.com/v-grabko1999/seagull_example/internal/service"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/internal/service"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 )
 
 func TestRevokeAfterReservationBeforePublish(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/v-grabko1999/seagull_example/internal/modules/room"
+	"github.com/seagull-rpc/seagull_example/internal/modules/room"
 )
 
 type Bookmark struct {

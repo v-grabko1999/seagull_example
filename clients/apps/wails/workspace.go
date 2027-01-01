@@ -5,8 +5,8 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/v-grabko1999/seagull_example/clients/apps/wails/internal/client"
-	"github.com/v-grabko1999/seagull_example/contracts"
+	"github.com/seagull-rpc/seagull_example/clients/apps/wails/internal/client"
+	"github.com/seagull-rpc/seagull_example/contracts"
 )
 
 // Workspace is the chat window snapshot. Revision orders snapshots, and

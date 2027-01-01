@@ -4,11 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"github.com/v-grabko1999/seagull_example/internal/modules/room"
+	"github.com/seagull-rpc/seagull_example/internal/modules/room"
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull_example/internal/storages/db_sql"
+	"github.com/seagull-rpc/seagull_example/internal/storages/db_sql"
 )
 
 // A different process can hold SQLite's single write lock past busy_timeout.

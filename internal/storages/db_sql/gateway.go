@@ -10,9 +10,9 @@ import (
 	"net/url"
 	"path/filepath"
 
-	"github.com/v-grabko1999/seagull_example/internal/storages/db_sql/internal/sqlite"
-	"github.com/v-grabko1999/seagull_example/internal/storages/db_sql/internal/transaction"
-	sqlgen "github.com/v-grabko1999/seagull_example/internal/storages/db_sql/sqlgen"
+	"github.com/seagull-rpc/seagull_example/internal/storages/db_sql/internal/sqlite"
+	"github.com/seagull-rpc/seagull_example/internal/storages/db_sql/internal/transaction"
+	sqlgen "github.com/seagull-rpc/seagull_example/internal/storages/db_sql/sqlgen"
 )
 
 //go:embed migrations/*.sql

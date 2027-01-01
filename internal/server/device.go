@@ -4,7 +4,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/v-grabko1999/seagull_example/internal/service"
+	"github.com/seagull-rpc/seagull_example/internal/service"
 )
 
 // The browser keeps the long-lived credential in an HttpOnly cookie. A cookie

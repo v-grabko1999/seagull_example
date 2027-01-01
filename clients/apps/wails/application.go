@@ -8,8 +8,8 @@ import (
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 
-	"github.com/v-grabko1999/seagull_example/clients/apps/wails/internal/client"
-	"github.com/v-grabko1999/seagull_example/seagull"
+	"github.com/seagull-rpc/seagull_example/clients/apps/wails/internal/client"
+	"github.com/seagull-rpc/seagull_example/seagull"
 )
 
 //go:embed all:frontend/embedded

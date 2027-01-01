@@ -14,7 +14,7 @@ import (
 	"testing"
 )
 
-const app = "github.com/v-grabko1999/seagull_example/"
+const app = "github.com/seagull-rpc/seagull_example/"
 
 func under(path, prefix string) bool { return path == prefix || strings.HasPrefix(path, prefix+"/") }
 
@@ -29,7 +29,7 @@ func TestDomainDependencies(t *testing.T) {
 		if strings.HasPrefix(p, app) && !under(p, app+"internal/modules") {
 			t.Errorf("domain depends on %s", p)
 		}
-		for _, bad := range []string{"github.com/v-grabko1999/seagull-rpc", "net/http", "database/sql", "modernc.org/sqlite", "github.com/wailsapp"} {
+		for _, bad := range []string{"github.com/seagull-rpc/seagull-rpc", "net/http", "database/sql", "modernc.org/sqlite", "github.com/wailsapp"} {
 			if under(p, bad) {
 				t.Errorf("domain transitively loads %s", p)
 			}
@@ -115,11 +115,11 @@ func TestLayers(t *testing.T) {
 						reject()
 					}
 				case under(path, "internal/storages"):
-					if under(dep, "github.com/v-grabko1999/seagull-rpc") || under(local, "contracts") || under(local, "clients") || under(local, "cmd") || under(local, "internal/server") || under(local, "internal/service") {
+					if under(dep, "github.com/seagull-rpc/seagull-rpc") || under(local, "contracts") || under(local, "clients") || under(local, "cmd") || under(local, "internal/server") || under(local, "internal/service") {
 						reject()
 					}
 				case under(path, "internal/modules"):
-					if under(dep, "github.com/v-grabko1999/seagull-rpc") || under(dep, "net/http") || under(dep, "database/sql") || strings.HasPrefix(dep, app) && !under(local, "internal/modules") {
+					if under(dep, "github.com/seagull-rpc/seagull-rpc") || under(dep, "net/http") || under(dep, "database/sql") || strings.HasPrefix(dep, app) && !under(local, "internal/modules") {
 						reject()
 					}
 				}

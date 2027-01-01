@@ -1,8 +1,8 @@
 package service
 
 import (
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull_example/internal/modules/bookmarks"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull_example/internal/modules/bookmarks"
 )
 
 // Bookmark transactions are serialized with session revocation on the server.

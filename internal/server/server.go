@@ -9,15 +9,15 @@ import (
 	"path/filepath"
 	"sync"
 
-	seagullchannel "github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	nodeseagull "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/server"
-	"github.com/v-grabko1999/seagull_example/contracts"
-	serverapi "github.com/v-grabko1999/seagull_example/internal/generated/server"
-	"github.com/v-grabko1999/seagull_example/internal/service"
-	"github.com/v-grabko1999/seagull_example/seagull"
+	seagullchannel "github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	nodeseagull "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull_example/contracts"
+	serverapi "github.com/seagull-rpc/seagull_example/internal/generated/server"
+	"github.com/seagull-rpc/seagull_example/internal/service"
+	"github.com/seagull-rpc/seagull_example/seagull"
 )
 
 // Options lets tests compare the plain registry with the generated gateway.

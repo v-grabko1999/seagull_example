@@ -8,7 +8,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/v-grabko1999/seagull_example/internal/storages/db_sql/internal/transaction"
+	"github.com/seagull-rpc/seagull_example/internal/storages/db_sql/internal/transaction"
 )
 
 func TestTransactions(t *testing.T) {

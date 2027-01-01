@@ -4,15 +4,15 @@
     "../../clients/apps/pwa/src/generated/api.gen.ts": "830c2b346e802da03e04e20b24ca194e833a7b9702b963ab83c94d7554c6a991",
     "../../clients/apps/transcript/src/generated/api.gen.js": "e158f16aefd196d6a8dc9539d3da2334e349769a54bcd29ff1d71549698e1992",
     "../../clients/apps/transcript/src/generated/seagull.js": "3f54de32c86e0b737199be69ddc43b7d994fecadb40c461e8c87208699c90383",
-    "../../cmd/nodes/chat-video/main.go": "66fdcac1e259077978eb7c5ac6d363c0353086ab493a7aaa7e3dd3231638c546",
-    "../../cmd/nodes/chat/main.go": "a954c1232aa0b22be2c92fcf6f5279125a8fd24d35fbe2839443e5b064bc5344",
-    "../../cmd/nodes/video/main.go": "c6d62ecec57d298fff549d740425c92452ee0cc7daf94426fb5758ab284c580a",
-    "clients/testkit/api_gen.go": "e1639ffcf68c36a3795f42ae8f3784b5b63dce22c8ddc135aa113ceab7460eda",
-    "clients/wails/api_gen.go": "93ce272067c4281128d613d03b35d415ec4a9469bd5dce10d3bc9419af44593f",
+    "../../cmd/nodes/chat-video/main.go": "f795ebffe1f8c499e3f2fa5907e369facd5341184ef70971bf14576ffb74ccfe",
+    "../../cmd/nodes/chat/main.go": "366c41dece785b49b581bf2716e2d85aecc37890f0d5ed3d9a0ce8385c42c635",
+    "../../cmd/nodes/video/main.go": "44e47b894896b2048ca1e91648f350b830b76b76086c73c206e34e7a49e2c3e4",
+    "clients/testkit/api_gen.go": "053608e9b616357407e1c7ecefdfaabd2fa50fed30683b17e93a052810557333",
+    "clients/wails/api_gen.go": "a56ba973832c92be70d1e8073d4b1df1c2b30c679eee5a3bfb4f364cfe45eb20",
     "dependencies.json": "9d42542f587b33af50235a2bd73ce3d38e06c72e98cabb130ce6a4f10d059f30",
-    "server/application_gen.go": "1e9c2f4def8575e3045d0a9d38c9683c7de21dd5f666020a7a53fe1590305606",
-    "server/services_gen.go": "fbb67e30645b1683d862ba9946dacc822b46603862bd12cea1a686ac05e89e8f",
-    "server/virtual_gen.go": "f17bd752965fa74c4385b1165bbbf5a4fe55fbdcae682526fea9fb2ec7dda6fd",
-    "steps/prepare_gen.go": "4d6f5a315babe0ce898ca927c61e3d501489597198b0b938bcc70d97f148a176"
+    "server/application_gen.go": "19ec3b6ad923c3942fefd932f5ca994e448a7761b817325cedf56e1873c5d94f",
+    "server/services_gen.go": "361773a9f91451fcf6b4a9698e0b517574b5aad93731a25efcbda9c786c85530",
+    "server/virtual_gen.go": "1936a2f3709654137d261a7fb407a06d2086f18f44ee98fe71cd9259316e2614",
+    "steps/prepare_gen.go": "1a6bd433ab2307a019b487e868f19801830fb8cff8c99f8922b5c83d72367cde"
   }
 }

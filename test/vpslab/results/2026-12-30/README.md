@@ -154,7 +154,7 @@ At 100 clients, median WebSocket throughput with standard Zstd fell by 1.5%, and
 
 ### 500 Go clients and eight node processes
 
-This repeats the standard transport scenario with local SQLite, isolated loopback, and `GOMAXPROCS=8`. Each run uses the same transport on both connections. Each of the six transport orders ran the old and new versions in turn, alternating which version started each round. All 36 runs published 500 messages, verified 250,000 deliveries per run, used all eight nodes, and recorded zero errors. In total they verified 9,000,000 deliveries. [Standard transport scenario](https://github.com/v-grabko1999/seagull-rpc/blob/main/docs/benchmarks-transports/2026-12-30/README.md#reproducing-the-results)
+This repeats the standard transport scenario with local SQLite, isolated loopback, and `GOMAXPROCS=8`. Each run uses the same transport on both connections. Each of the six transport orders ran the old and new versions in turn, alternating which version started each round. All 36 runs published 500 messages, verified 250,000 deliveries per run, used all eight nodes, and recorded zero errors. In total they verified 9,000,000 deliveries. [Standard transport scenario](https://github.com/seagull-rpc/seagull-rpc/blob/main/docs/benchmarks-transports/2026-12-30/README.md#reproducing-the-results)
 
 | Transport | Before, publications/s | After, publications/s | Change | Delivery p95, before → after, ms | RPC p95, before → after, ms |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -182,7 +182,7 @@ SEAGULL_BROWSER_ROUNDS=3 go test -count=1 -v -timeout=15m ./test/integration -ru
 
 ## Packing one broadcast without network or application logic
 
-The framework microbenchmark measures preparation before frame protection for 500 recipients. Each iteration uses a new publication of 4 KiB of repetitive text. `individual` encodes a complete regular RPC for each client, and `shared` creates one event and prepares 500 headers. Both paths use the new version, the same warmed-up codec, and one CPU. Dictionary mode uses the protocol test dictionary. The raw Go output contains five repetitions. [Microbenchmark](https://github.com/v-grabko1999/seagull-rpc/blob/main/internal/packet/broadcast_benchmark_test.go) · [Raw Go results](encoding.txt)
+The framework microbenchmark measures preparation before frame protection for 500 recipients. Each iteration uses a new publication of 4 KiB of repetitive text. `individual` encodes a complete regular RPC for each client, and `shared` creates one event and prepares 500 headers. Both paths use the new version, the same warmed-up codec, and one CPU. Dictionary mode uses the protocol test dictionary. The raw Go output contains five repetitions. [Microbenchmark](https://github.com/seagull-rpc/seagull-rpc/blob/main/internal/packet/broadcast_benchmark_test.go) · [Raw Go results](encoding.txt)
 
 | Mode | Individual, µs | Shared, µs | Bytes allocated, individual → shared |
 | --- | ---: | ---: | ---: |

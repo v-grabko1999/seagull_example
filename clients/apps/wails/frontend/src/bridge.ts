@@ -1,5 +1,5 @@
 import { Events } from '@wailsio/runtime'
-import { Bridge, type Workspace } from '../bindings/github.com/v-grabko1999/seagull_example/clients/apps/wails'
+import { Bridge, type Workspace } from '../bindings/github.com/seagull-rpc/seagull_example/clients/apps/wails'
 
 export { Bridge, type Workspace }
 

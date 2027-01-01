@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	chatroom "github.com/v-grabko1999/seagull_example/internal/modules/room"
-	"github.com/v-grabko1999/seagull_example/internal/modules/users"
-	"github.com/v-grabko1999/seagull_example/internal/storages/db_sql"
+	chatroom "github.com/seagull-rpc/seagull_example/internal/modules/room"
+	"github.com/seagull-rpc/seagull_example/internal/modules/users"
+	"github.com/seagull-rpc/seagull_example/internal/storages/db_sql"
 )
 
 type processResult struct {

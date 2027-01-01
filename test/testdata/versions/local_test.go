@@ -1,8 +1,8 @@
 package integration
 
 import (
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull_example/test/testkit"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull_example/test/testkit"
 	"testing"
 )
 
